@@ -3,94 +3,187 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Konfirmasi Pesanan | Toko Keren Simulation</title>
+    <title>Toko Keren - E-commerce Simulation</title>
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: #f4f4f9; color: #333; }
-        header { background: #333; color: #fff; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; position: fixed; width: 100%; top: 0; z-index: 1000; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: #f4f4f9; }
+        header { background: #333; color: #fff; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+        /* 2. Logo */
         .logo { font-size: 24px; font-weight: bold; }
         .logo span { color: #4CAF50; }
-        nav button { background: none; border: 1px solid #777; color: #fff; padding: 5px 10px; cursor: pointer; border-radius: 4px; margin-left: 10px; font-size: 14px; }
-        nav button:hover { background: #4CAF50; border-color: #4CAF50; }
         
-        .main-content { padding-top: 80px; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        /* 7. Banner / Slider */
+        .banner { background: linear-gradient(135deg, #4CAF50, #2E7D32); color: white; text-align: center; padding: 40px 20px; }
         
-        .success-card { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center; max-width: 500px; width: 90%; }
-        .success-icon { font-size: 60px; color: #4CAF50; margin-bottom: 20px; }
-        .success-title { font-size: 32px; font-weight: bold; margin-bottom: 10px; }
+        .container { max-width: 1000px; margin: 20px auto; padding: 0 20px; }
         
-        .order-id-box { background: #f0f0f0; padding: 20px; border-radius: 8px; margin-bottom: 15px; text-align: left; position: relative; }
-        .order-id-label { font-size: 14px; color: #666; }
-        .order-id-value { font-size: 36px; font-weight: bold; font-family: monospace; }
+        /* 4. Produk (4 Item) */
+        .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .product-card { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: center; }
+        .product-card img { max-width: 100%; height: 150px; object-fit: cover; border-radius: 4px; }
+        .btn { background: #4CAF50; color: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 4px; width: 100%; margin-top: 10px; }
+        .btn:hover { background: #45a049; }
         
-        .warning-box { background: #ffebee; border: 1px solid #ef9a9a; color: #c62828; padding: 15px; border-radius: 6px; margin-bottom: 20px; text-align: left; font-size: 14px; }
-        
-        .btn-green { background: #4CAF50; color: white; border: none; padding: 12px 20px; cursor: pointer; border-radius: 6px; font-size: 16px; width: 100%; margin-bottom: 15px; }
-        .btn-green:hover { background: #45a049; }
-        .copy-btn { width: auto; font-size: 14px; margin-left: 10px; }
-
-        .action-buttons { display: flex; gap: 15px; justify-content: center; margin-top: 20px; }
-        .btn-secondary { background: none; border: 1px solid #777; color: #333; padding: 10px 15px; cursor: pointer; border-radius: 6px; font-size: 14px; text-decoration: none; display: inline-block; }
-        .btn-secondary:hover { background: #f0f0f0; }
-
-        .notification { position: fixed; bottom: 20px; right: 20px; background: #333; color: white; padding: 10px 20px; border-radius: 4px; display: none; z-index: 2000; }
+        /* Sections for Checkout & Status */
+        .section-box { background: white; padding: 20px; border-radius: 8px; margin-top: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .hidden { display: none; }
+        input, select { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
     </style>
 </head>
 <body>
 
     <header>
         <div class="logo">Toko<span>Keren</span></div>
-        <nav>
-            <button onclick="window.location.href='index.html'">Beranda</button>
-            <button onclick="window.location.href='status.html'">Cek Status</button>
-        </nav>
+        <div>
+            <button onclick="showSection('home')">Home</button>
+            <button onclick="showSection('status')">Check Status</button>
+        </div>
     </header>
 
-    <div class="main-content">
-        <div class="success-card">
-            <div class="success-icon">&#10004;</div>
-            <div class="success-title">PESANAN BERHASIL!</div>
-            
-            <div class="order-id-box">
-                <span class="order-id-label">Order ID Anda:</span><br>
-                <span class="order-id-value" id="order-id">ORDER-7307</span>
-            </
+    <div id="home-section">
+        <div class="banner">
+            <h2>Promo Diskon 50% Hari Ini!</h2>
+            <p>Selamat datang di platform simulasi e-commerce kami.</p>
+        </div>
+
+        <div class="container">
+            <h3>Produk Kami</h3>
+            <div class="products">
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/200?text=Produk+1" alt="Produk 1">
+                    <h4>Sepatu Sneakers</h4>
+                    <p>Rp 200.000</p>
+                    <button class="btn" onclick="buyProduct('Sepatu Sneakers')">Beli</button>
                 </div>
-
-            <div class="warning-box">
-                <strong>PENTING!</strong> Harap ingat kode di atas atau simpan (copas) untuk pengecekan status pesanan. Jangan sampai hilang.
-            </div>
-
-            <button class="btn-green" id="copy-btn">
-                <i class="far fa-clipboard"></i> Salin Kode (Copy)
-            </button>
-            
-            <p style="font-size: 14px; color: #666; margin-top: 20px;">Rincian pesanan akan segera diproses.</p>
-
-            <div class="action-buttons">
-                <a href="index.html" class="btn-secondary">Kembali ke Beranda</a>
-                <button class="btn-green" onclick="window.location.href='status.html'">Cek Status Sekarang</button>
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/200?text=Produk+2" alt="Produk 2">
+                    <h4>Tas Ransel</h4>
+                    <p>Rp 150.000</p>
+                    <button class="btn" onclick="buyProduct('Tas Ransel')">Beli</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/200?text=Produk+3" alt="Produk 3">
+                    <h4>Jam Tangan</h4>
+                    <p>Rp 300.000</p>
+                    <button class="btn" onclick="buyProduct('Jam Tangan')">Beli</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/200?text=Produk+4" alt="Produk 4">
+                    <h4>Topi Kasual</h4>
+                    <p>Rp 50.000</p>
+                    <button class="btn" onclick="buyProduct('Topi Kasual')">Beli</button>
+                </div>
             </div>
         </div>
     </div>
 
-    <div class="notification" id="copy-notification">Order ID disalin ke clipboard!</div>
+    <div class="container hidden" id="checkout-section">
+        <div class="section-box">
+            <h3>Checkout (Simulasi)</h3>
+            <p>Anda membeli: <strong id="product-name"></strong></p>
+            
+            <label>Nama Lengkap:</label>
+            <input type="text" id="buyer-name" placeholder="Masukkan nama Anda">
+            
+            <label>Metode Pengiriman (Shipping):</label>
+            <select id="shipping-method">
+                <option value="Reguler (2-3 Hari)">Reguler (2-3 Hari) - Rp 15.000</option>
+                <option value="Express (1 Hari)">Express (1 Hari) - Rp 30.000</option>
+            </select>
 
-    <script src="https://kit.fontawesome.com/a076d05399.js"></script>
+            <label>Metode Pembayaran (Payment):</label>
+            <select id="payment-method">
+                <option value="Transfer Bank">Transfer Bank (BCA/Mandiri/BRI)</option>
+                <option value="COD">Cash on Delivery (Bayar di Tempat)</option>
+            </select>
+
+            <button class="btn" onclick="processCheckout()">Buat Pesanan</button>
+        </div>
+    </div>
+
+    <div class="container hidden" id="status-section">
+        <div class="section-box">
+            <h3>Cek Status Pesanan</h3>
+            <p>Masukkan Order ID (Simulasi) Anda di bawah ini:</p>
+            <input type="text" id="order-id-input" placeholder="Contoh: ORDER-12345">
+            <button class="btn" onclick="checkStatus()">Cari Pesanan</button>
+            
+            <div id="status-result" style="margin-top: 20px; padding: 15px; background: #e8f5e9; border-radius: 4px; display: none;">
+                </div>
+        </div>
+    </div>
+
     <script>
-        // Fungsi Salin Kode ke Clipboard
-        document.getElementById('copy-btn').addEventListener('click', function() {
-            var orderId = document.getElementById('order-id').innerText;
-            navigator.clipboard.writeText(orderId).then(function() {
-                // Tampilkan notifikasi
-                var notification = document.getElementById('copy-notification');
-                notification.style.display = 'block';
-                setTimeout(function() {
-                    notification.style.display = 'none';
-                }, 2000);
-            }, function(err) {
-                console.error('Gagal menyalin: ', err);
-            });
-        });
+        // Navigasi antar halaman (Simulasi Single Page Application)
+        function showSection(section) {
+            document.getElementById('home-section').classList.add('hidden');
+            document.getElementById('checkout-section').classList.add('hidden');
+            document.getElementById('status-section').classList.add('hidden');
+            
+            if(section === 'home') document.getElementById('home-section').classList.remove('hidden');
+            if(section === 'checkout') document.getElementById('checkout-section').classList.remove('hidden');
+            if(section === 'status') document.getElementById('status-section').classList.remove('hidden');
+        }
+
+        // Fungsi Beli (Menuju Checkout)
+        function buyProduct(productName) {
+            document.getElementById('product-name').innerText = productName;
+            showSection('checkout');
+        }
+
+        // 8. Fungsi Simulasi Checkout (Menyimpan data ke localStorage)
+        function processCheckout() {
+            let name = document.getElementById('buyer-name').value;
+            let product = document.getElementById('product-name').innerText;
+            let shipping = document.getElementById('shipping-method').value;
+            let payment = document.getElementById('payment-method').value;
+
+            if(!name) {
+                alert("Harap isi nama Anda!");
+                return;
+            }
+
+            // Membuat Order ID acak
+            let orderId = "ORDER-" + Math.floor(1000 + Math.random() * 9000);
+            
+            // Simpan data order di memori browser (localStorage)
+            let orderData = {
+                id: orderId,
+                name: name,
+                product: product,
+                shipping: shipping,
+                payment: payment,
+                status: "Diproses (Pending)"
+            };
+            localStorage.setItem(orderId, JSON.stringify(orderData));
+
+            alert("Pesanan Berhasil!\nSimpan Order ID Anda: " + orderId);
+            showSection('home');
+        }
+
+        // 9. Fungsi Check Status
+        function checkStatus() {
+            let inputId = document.getElementById('order-id-input').value;
+            let resultDiv = document.getElementById('status-result');
+            
+            // Ambil data dari localStorage berdasarkan Order ID
+            let savedOrder = localStorage.getItem(inputId);
+
+            if(savedOrder) {
+                let data = JSON.parse(savedOrder);
+                resultDiv.style.display = 'block';
+                resultDiv.innerHTML = `
+                    <h4>Detail Pesanan: ${data.id}</h4>
+                    <p><strong>Nama Pembeli:</strong> ${data.name}</p>
+                    <p><strong>Produk:</strong> ${data.product}</p>
+                    <p><strong>Pengiriman:</strong> ${data.shipping}</p>
+                    <p><strong>Pembayaran:</strong> ${data.payment}</p>
+                    <p><strong>Status Saat Ini:</strong> <span style="color: #d32f2f; font-weight: bold;">${data.status}</span></p>
+                `;
+            } else {
+                resultDiv.style.display = 'block';
+                resultDiv.innerHTML = `<p style="color: red;">Order ID tidak ditemukan! Pastikan Anda memasukkan ID yang benar.</p>`;
+            }
+        }
     </script>
 </body>
 </html>
